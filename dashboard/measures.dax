@@ -1,0 +1,10 @@
+Revenue = SUM(monthly_finance[revenue_vnd])
+Expenses = SUM(monthly_finance[expense_vnd])
+Operating Result = [Revenue] - [Expenses]
+Net Cash = SUM(monthly_finance[net_cash_vnd])
+Bank Transactions = COUNT(bank_reconciliation[bank_vnd])
+Matched Transactions = CALCULATE(COUNTROWS(bank_reconciliation), bank_reconciliation[status] = "matched")
+Bank Match Rate = DIVIDE([Matched Transactions], [Bank Transactions])
+Document Count = COUNTROWS(document_reconciliation)
+Receivables = CALCULATE(SUM(document_reconciliation[outstanding_vnd]), document_reconciliation[direction] = "IN", document_reconciliation[outstanding_vnd] > 0)
+Payables = CALCULATE(SUM(document_reconciliation[outstanding_vnd]), document_reconciliation[direction] = "OUT", document_reconciliation[outstanding_vnd] > 0)

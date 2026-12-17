@@ -1,0 +1,2 @@
+# DEMO-01 | Bank reconciliation (fictional internal training policy)
+A bank transaction is matched when its signed VND amount and transaction identifier agree with the ERP cash ledger. Missing bank or ledger entries and amount differences require manual review. Never fabricate a ledger entry to force a match. Split payments are aggregated by document reference and direction; blank or unknown references remain unallocated.

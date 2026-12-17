@@ -1,0 +1,233 @@
+[
+  {
+    "batch_id": "invoices:bdf39ddcec8dbd34dd35ff5ed1f5d6d6814e2d41a057d13a3864ae979cd2a09e",
+    "accepted": 3000,
+    "rejected": 0,
+    "repeated": 0,
+    "replayed": false,
+    "issues": []
+  },
+  {
+    "batch_id": "expenses:1165ca1ef5ee74766c73fbbd628fb662b464b0b86031661093da374bb425a2d2",
+    "accepted": 1000,
+    "rejected": 0,
+    "repeated": 0,
+    "replayed": false,
+    "issues": []
+  },
+  {
+    "batch_id": "bank_transactions:f9a4676999aeed26e39ac572bddc70a7ea9a6fef79d8349a4bfba7d6ea32dcf4",
+    "accepted": 4347,
+    "rejected": 33,
+    "repeated": 0,
+    "replayed": false,
+    "issues": [
+      {
+        "source": "bank_transactions",
+        "row": 4379,
+        "record_id": "BAD_DATE",
+        "reason": "invalid_transaction_date"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4380,
+        "record_id": "BAD_AMOUNT",
+        "reason": "invalid_amount"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4381,
+        "record_id": "BAD_DIR",
+        "reason": "invalid_direction"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4349,
+        "record_id": "B000001",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4350,
+        "record_id": "B000002",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4351,
+        "record_id": "B000003",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4352,
+        "record_id": "B000004",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4353,
+        "record_id": "B000005",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4354,
+        "record_id": "B000006",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4355,
+        "record_id": "B000007",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4356,
+        "record_id": "B000008",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4357,
+        "record_id": "B000009",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4358,
+        "record_id": "B000010",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4359,
+        "record_id": "B000011",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4360,
+        "record_id": "B000012",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4361,
+        "record_id": "B000013",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4362,
+        "record_id": "B000014",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4363,
+        "record_id": "B000015",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4364,
+        "record_id": "B000016",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4365,
+        "record_id": "B000017",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4366,
+        "record_id": "B000018",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4367,
+        "record_id": "B000019",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4368,
+        "record_id": "B000020",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4369,
+        "record_id": "B000021",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4370,
+        "record_id": "B000022",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4371,
+        "record_id": "B000023",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4372,
+        "record_id": "B000024",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4373,
+        "record_id": "B000025",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4374,
+        "record_id": "B000026",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4375,
+        "record_id": "B000027",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4376,
+        "record_id": "B000028",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4377,
+        "record_id": "B000029",
+        "reason": "identical_duplicate"
+      },
+      {
+        "source": "bank_transactions",
+        "row": 4378,
+        "record_id": "B000030",
+        "reason": "identical_duplicate"
+      }
+    ]
+  },
+  {
+    "batch_id": "ledger_cash:624cb6120306a127bac413a924bfca7f5842348ce79830452db4ea071ea63964",
+    "accepted": 4215,
+    "rejected": 0,
+    "repeated": 0,
+    "replayed": false,
+    "issues": []
+  }
+]

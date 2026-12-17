@@ -1,0 +1,137 @@
+{
+  "name": "Accounting | Webhook attachment ingestion",
+  "nodes": [
+    {
+      "id": "b242bcd2-d8ce-547f-a416-c3761ac0e3ee",
+      "name": "Receive invoice attachment",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "accounting-invoice",
+        "responseMode": "lastNode",
+        "options": {
+          "binaryPropertyName": "file"
+        }
+      }
+    },
+    {
+      "id": "cf240259-9acc-56fe-afee-cd72465d38a3",
+      "name": "Ingest CSV or Excel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ingest-file/invoices",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "file"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "1f818a51-0b96-5171-8628-c6338b35ab49",
+      "name": "Refresh analytics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/reports/refresh",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "f063a840-ca72-5e2f-a8db-4c37142e6aad",
+      "name": "Return audit and metrics",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audit",
+              "name": "audit",
+              "value": "={{ $('Ingest CSV or Excel').first().json }}",
+              "type": "object"
+            },
+            {
+              "id": "metrics",
+              "name": "metrics",
+              "value": "={{ $json }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Receive invoice attachment": {
+      "main": [
+        [
+          {
+            "node": "Ingest CSV or Excel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest CSV or Excel": {
+      "main": [
+        [
+          {
+            "node": "Refresh analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refresh analytics": {
+      "main": [
+        [
+          {
+            "node": "Return audit and metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

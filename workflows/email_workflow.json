@@ -1,0 +1,119 @@
+{
+  "name": "Accounting | IMAP attachment ingestion (configure credentials)",
+  "nodes": [
+    {
+      "id": "c4c280dc-1f34-5843-a092-9b6f919da6c4",
+      "name": "Receive email",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "downloadAttachments": true
+        },
+        "format": "resolved"
+      }
+    },
+    {
+      "id": "e9f0bd65-fce5-581b-80d1-db6894b58e6b",
+      "name": "Select Excel and CSV attachments",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const out=[]; for (const item of $input.all()) { for (const [key,file] of Object.entries(item.binary || {})) { if (/\\.(xlsx|csv)$/i.test(file.fileName || '')) out.push({json:{fileName:file.fileName},binary:{file}}); }} return out;"
+      }
+    },
+    {
+      "id": "cf240259-9acc-56fe-afee-cd72465d38a3",
+      "name": "Ingest CSV or Excel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ingest-file/invoices",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "file"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "1f818a51-0b96-5171-8628-c6338b35ab49",
+      "name": "Refresh analytics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/reports/refresh",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive email": {
+      "main": [
+        [
+          {
+            "node": "Select Excel and CSV attachments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Excel and CSV attachments": {
+      "main": [
+        [
+          {
+            "node": "Ingest CSV or Excel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest CSV or Excel": {
+      "main": [
+        [
+          {
+            "node": "Refresh analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

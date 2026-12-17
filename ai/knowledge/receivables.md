@@ -1,0 +1,2 @@
+# DEMO-03 | Receivables and partial settlement (fictional internal training policy)
+When a customer pays less than the invoice total, record the receipt and leave the remaining amount outstanding. Excess receipts are flagged for review rather than treated as additional revenue. Revenue recognition is not the same as cash collection. Do not automatically recognize revenue from unallocated bank transfers.

@@ -1,0 +1,24 @@
+{
+  "revenue_vnd": 13685560000,
+  "expense_vnd": 4620110000,
+  "operating_result_vnd": 9065450000,
+  "net_cash_vnd": 8340100000,
+  "bank_transactions": 4347,
+  "bank_match_count": 4112,
+  "bank_match_rate": 0.9459397285484242,
+  "bank_status": {
+    "matched": 4112,
+    "bank_only": 152,
+    "amount_mismatch": 83,
+    "ledger_only": 20
+  },
+  "document_status": {
+    "paid": 3340,
+    "partial": 288,
+    "unpaid": 245,
+    "overpaid": 127
+  },
+  "unallocated_bank": 45,
+  "receivables_vnd": 1205635000,
+  "payables_vnd": 481515000
+}
